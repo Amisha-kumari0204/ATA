@@ -48,6 +48,16 @@ packages/
 - **apps/frontend**: React SPA, Context-based auth, hooks, routing.
 - **packages/shared**: (Optional) Share types, utils, etc. between backend and frontend.
 
+## Packaging
+
+**For Bash**:
+   ## USAGES:
+   1. Save this as setup.sh at your project root.
+   2. Run:
+   
+      ```bash
+      
+   
 ## Deployment
 
 - Use Docker for full-stack deployment.
