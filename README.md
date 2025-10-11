@@ -1,4 +1,4 @@
-# MERN Application Template
+# Coach Agent App
 
 A production-ready monorepo template for scalable MERN apps, following best practices and the Monorepo Code Pattern (MCP).
 
