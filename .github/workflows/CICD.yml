@@ -11,34 +11,35 @@ on:
     branches:
       - main
       - master
+      - develop
   workflow_dispatch:
 
 jobs:
-   # test:
-  #   name: Test Stage
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Check out repository
-  #       uses: actions/checkout@v3
+  test:
+    name: Test Stage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v3
 
-  #     - name: Setup Node.js
-  #       uses: actions/setup-node@v3
-  #       with:
-  #         node-version: '20'
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "20"
 
-  #     - name: Install dependencies
-  #       run: |
-  #         cd ./apps/frontend || true
-  #         npm install
+      - name: Install dependencies
+        run: |
+          cd ./apps/frontend || true
+          npm install
 
-  #     - name: Run tests
-  #       run: |
-  #         cd ./apps/frontend || true
-  #         npm run test
+      - name: Run tests
+        run: |
+          cd ./apps/frontend || true
+          npm run test
 
   build-and-push:
     runs-on: ubuntu-latest
-  # needs: test
+    # needs: test
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
