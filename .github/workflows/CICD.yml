@@ -14,54 +14,53 @@ on:
   workflow_dispatch:
 
 jobs:
-   # test:
-  #   name: Test Stage
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Check out repository
-  #       uses: actions/checkout@v3
-
-  #     - name: Setup Node.js
-  #       uses: actions/setup-node@v3
-  #       with:
-  #         node-version: '20'
-
-  #     - name: Install dependencies
-  #       run: |
-  #         cd ./apps/frontend || true
-  #         npm install
-
-  #     - name: Run tests
-  #       run: |
-  #         cd ./apps/frontend || true
-  #         npm run test
-
-  build-and-push:
+   test:
+    name: Test Stage
     runs-on: ubuntu-latest
-  # needs: test
     steps:
       - name: Check out repository
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          cd ./apps/frontend || true
+          npm install
+
+      - name: Run tests
+        run: |
+          cd ./apps/frontend || true
+          npm run test
+
+    build-and-deploy:
+    name: Build, Push and Deploy Latest Images
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      # ✅ Authenticate to Google Cloud using the modern auth action
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      # ✅ Install gcloud SDK
       - name: Set up Google Cloud SDK
         uses: google-github-actions/setup-gcloud@v2
         with:
           project_id: ${{ secrets.PROJECT_ID }}
 
-      # ✅ Configure Docker to use gcloud credentials
-      - name: Configure Docker credential helper for Artifact Registry
+      - name: Configure Docker for Artifact Registry
         run: |
           gcloud auth configure-docker ${{ secrets.LOCATION }}-docker.pkg.dev --quiet
 
-      # ✅ Build and push frontend Docker image
-      - name: Build and push frontend Docker image to Artifact Registry
+      # Build and push frontend image
+      - name: Build and push frontend Docker image (latest)
         uses: docker/build-push-action@v4
         with:
           context: ./apps/frontend
@@ -69,14 +68,34 @@ jobs:
           push: true
           tags: ${{ secrets.FRONTEND_IMAGE }}:latest
 
-      # ✅ Build and push backend Docker image
-      - name: Build and push backend Docker image to Artifact Registry
+      # Build and push backend image
+      - name: Build and push backend Docker image (latest)
         uses: docker/build-push-action@v4
         with:
           context: ./apps/backend
           file: ./apps/backend/Dockerfile
           push: true
           tags: ${{ secrets.BACKEND_IMAGE }}:latest
+
+      # Deploy frontend with latest image
+      - name: Deploy frontend to Cloud Run (latest)
+        run: |
+          gcloud run deploy ${{ secrets.FRONTEND_SERVICE_NAME }} \
+            --image=${{ secrets.FRONTEND_IMAGE }}:latest \
+            --region=${{ secrets.LOCATION }} \
+            --platform=managed \
+            --project=${{ secrets.PROJECT_ID }} \
+            --quiet
+
+      # Deploy backend with latest image
+      - name: Deploy backend to Cloud Run (latest)
+        run: |
+          gcloud run deploy ${{ secrets.BACKEND_SERVICE_NAME }} \
+            --image=${{ secrets.BACKEND_IMAGE }}:latest \
+            --region=${{ secrets.LOCATION }} \
+            --platform=managed \
+            --project=${{ secrets.PROJECT_ID }} \
+            --quiet
 
       # ✅ Verify images in Artifact Registry
       - name: Verify pushed images
