@@ -104,3 +104,4 @@ jobs:
           gcloud artifacts docker images list ${{ secrets.LOCATION }}-docker.pkg.dev/${{ secrets.PROJECT_ID }}/${{ secrets.REPOSITORY }}
           echo "✅ Frontend image: ${{ secrets.FRONTEND_IMAGE }}:latest"
           echo "✅ Backend image: ${{ secrets.BACKEND_IMAGE }}:latest"
+
