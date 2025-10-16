@@ -37,11 +37,10 @@ jobs:
           cd ./apps/frontend || true
           npm run test
 
-    build-and-deploy:
-      name: Build, Push and Deploy Latest Images
-      runs-on: ubuntu-latest
-      needs: test
-
+  build-and-deploy:
+    name: Build, Push and Deploy Latest Images
+    runs-on: ubuntu-latest
+    needs: test
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -60,7 +59,6 @@ jobs:
         run: |
           gcloud auth configure-docker ${{ secrets.LOCATION }}-docker.pkg.dev --quiet
 
-      # Build and push frontend image
       - name: Build and push frontend Docker image (latest)
         uses: docker/build-push-action@v4
         with:
@@ -69,7 +67,6 @@ jobs:
           push: true
           tags: ${{ secrets.FRONTEND_IMAGE }}:latest
 
-      # Build and push backend image
       - name: Build and push backend Docker image (latest)
         uses: docker/build-push-action@v4
         with:
@@ -78,7 +75,6 @@ jobs:
           push: true
           tags: ${{ secrets.BACKEND_IMAGE }}:latest
 
-      # Deploy frontend with latest image
       - name: Deploy frontend to Cloud Run (latest)
         run: |
           gcloud run deploy ${{ secrets.FRONTEND_SERVICE_NAME }} \
@@ -88,7 +84,6 @@ jobs:
             --project=${{ secrets.PROJECT_ID }} \
             --quiet
 
-      # Deploy backend with latest image
       - name: Deploy backend to Cloud Run (latest)
         run: |
           gcloud run deploy ${{ secrets.BACKEND_SERVICE_NAME }} \
@@ -98,11 +93,9 @@ jobs:
             --project=${{ secrets.PROJECT_ID }} \
             --quiet
 
-      # ✅ Verify images in Artifact Registry
       - name: Verify pushed images
         run: |
           echo "Listing images in Artifact Registry..."
           gcloud artifacts docker images list ${{ secrets.LOCATION }}-docker.pkg.dev/${{ secrets.PROJECT_ID }}/${{ secrets.REPOSITORY }}
           echo "✅ Frontend image: ${{ secrets.FRONTEND_IMAGE }}:latest"
           echo "✅ Backend image: ${{ secrets.BACKEND_IMAGE }}:latest"
-
