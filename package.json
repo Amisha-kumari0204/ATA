@@ -8,7 +8,12 @@
   "scripts": {
     "dev": "concurrently \"npm run dev --workspace=apps/backend\" \"npm run dev --workspace=apps/frontend\"",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
-    "test": "jest"
+    "test": "npm run test --workspace=apps/backend && npm run test --workspace=apps/frontend",
+    "test:frontend": "npm run test --workspace=apps/frontend",
+    "test:backend": "npm run test --workspace=apps/backend",
+    "test:e2e": "npm run test:e2e --workspace=apps/frontend",
+    "test:all": "npm run test && npm run test:e2e",
+    "test:coverage": "npm run test:coverage --workspace=apps/backend && npm run test:coverage --workspace=apps/frontend"
   },
   "devDependencies": {
     "concurrently": "^8.2.0",

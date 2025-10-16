@@ -13,7 +13,6 @@ services:
     ports:
       - "5000:5000"
     environment:
-      - MONGO_URI=mongodb://mongo:27017/mern-db
       - JWT_SECRET=changeme
     depends_on:
       - mongo
