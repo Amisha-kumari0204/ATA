@@ -37,32 +37,10 @@ jobs:
           cd ./apps/frontend || true
           npm run test
 
-  build-and-push:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: |
-          cd ./apps/frontend || true
-          npm install
-
-      - name: Run tests
-        run: |
-          cd ./apps/frontend || true
-          npm run test
-
     build-and-deploy:
-    name: Build, Push and Deploy Latest Images
-    runs-on: ubuntu-latest
-    needs: test
+      name: Build, Push and Deploy Latest Images
+      runs-on: ubuntu-latest
+      needs: test
 
     steps:
       - name: Checkout repository
