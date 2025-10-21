@@ -2,11 +2,11 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-# Copy package files
-COPY apps/frontend/package*.json ./
+# Copy package files and lock file
+COPY apps/frontend/package.json apps/frontend/package-lock.json ./
 
 # Install dependencies
-RUN npm ci
+RUN npm install
 
 # Copy source files
 COPY apps/frontend/ ./
