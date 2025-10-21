@@ -3,7 +3,7 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 # Copy package files and lock file
-COPY apps/frontend/package.json apps/frontend/package-lock.json ./
+COPY apps/frontend/package.json ./
 
 # Install dependencies
 RUN npm install
