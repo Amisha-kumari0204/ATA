@@ -5,7 +5,7 @@ WORKDIR /app
 # Copy package files
 COPY apps/backend/package.json ./
 
-# Install production dependencies only
+# Install production dependencies only 
 RUN npm install --only=production
 
 # Copy source code
