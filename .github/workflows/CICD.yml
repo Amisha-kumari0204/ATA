@@ -90,25 +90,24 @@ jobs:
           cache-to: type=gha,mode=max
 
       # --------------------------
-      # DEPLOY FRONTEND TO CLOUD RUN
-      # --------------------------
-      - name: Deploy frontend to Cloud Run
-        run: |
-          gcloud run deploy ${{ secrets.FRONTEND_SERVICE_NAME }} \
-            --image=${{ secrets.FRONTEND_IMAGE }}:latest \
-            --region=${{ secrets.LOCATION }} \
-            --platform=managed \
-            --project=${{ secrets.PROJECT_ID }} \
-            --allow-unauthenticated \
-            --quiet
-
-      # --------------------------
       # DEPLOY BACKEND TO CLOUD RUN
       # --------------------------
       - name: Deploy backend to Cloud Run
         run: |
           gcloud run deploy ${{ secrets.BACKEND_SERVICE_NAME }} \
             --image=${{ secrets.BACKEND_IMAGE }}:latest \
+            --region=${{ secrets.LOCATION }} \
+            --platform=managed \
+            --project=${{ secrets.PROJECT_ID }} \
+            --allow-unauthenticated \
+            --quiet
+      # --------------------------
+      # DEPLOY FRONTEND TO CLOUD RUN
+      # --------------------------
+      - name: Deploy frontend to Cloud Run
+        run: |
+          gcloud run deploy ${{ secrets.FRONTEND_SERVICE_NAME }} \
+            --image=${{ secrets.FRONTEND_IMAGE }}:latest \
             --region=${{ secrets.LOCATION }} \
             --platform=managed \
             --project=${{ secrets.PROJECT_ID }} \
