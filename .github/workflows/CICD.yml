@@ -37,7 +37,6 @@ jobs:
   #         cd ./apps/frontend || true
   #         npm run test
 
-jobs:
   build-and-deploy:
     name: Build, Push and Deploy to Cloud Run
     # needs: test
