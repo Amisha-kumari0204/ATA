@@ -98,8 +98,18 @@ jobs:
             --region=${{ secrets.LOCATION }} \
             --platform=managed \
             --project=${{ secrets.PROJECT_ID }} \
-            --allow-unauthenticated \
+            --port=8080 \
+            --min-instances=1 \
+            --timeout=300 \
+            --cpu=1 \
+            --memory=512Mi \
             --quiet
+
+          # Set IAM policy for public access
+          gcloud run services add-iam-policy-binding ${{ secrets.FRONTEND_SERVICE_NAME }} \
+            --region=${{ secrets.LOCATION }} \
+            --member=allUsers \
+            --role=roles/run.invoker
       # --------------------------
       # DEPLOY BACKEND TO CLOUD RUN
       # --------------------------
