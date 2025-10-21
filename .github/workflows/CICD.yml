@@ -75,23 +75,23 @@ jobs:
           push: true
           tags: ${{ secrets.BACKEND_IMAGE }}:latest
 
-      - name: Deploy frontend to Cloud Run (latest)
-        run: |
-          gcloud run deploy ${{ secrets.FRONTEND_SERVICE_NAME }} \
-            --image=${{ secrets.FRONTEND_IMAGE }}:latest \
-            --region=${{ secrets.LOCATION }} \
-            --platform=managed \
-            --project=${{ secrets.PROJECT_ID }} \
-            --quiet
+      # - name: Deploy frontend to Cloud Run (latest)
+      #   run: |
+      #     gcloud run deploy ${{ secrets.FRONTEND_SERVICE_NAME }} \
+      #       --image=${{ secrets.FRONTEND_IMAGE }}:latest \
+      #       --region=${{ secrets.LOCATION }} \
+      #       --platform=managed \
+      #       --project=${{ secrets.PROJECT_ID }} \
+      #       --quiet
 
-      - name: Deploy backend to Cloud Run (latest)
-        run: |
-          gcloud run deploy ${{ secrets.BACKEND_SERVICE_NAME }} \
-            --image=${{ secrets.BACKEND_IMAGE }}:latest \
-            --region=${{ secrets.LOCATION }} \
-            --platform=managed \
-            --project=${{ secrets.PROJECT_ID }} \
-            --quiet
+      # - name: Deploy backend to Cloud Run (latest)
+      #   run: |
+      #     gcloud run deploy ${{ secrets.BACKEND_SERVICE_NAME }} \
+      #       --image=${{ secrets.BACKEND_IMAGE }}:latest \
+      #       --region=${{ secrets.LOCATION }} \
+      #       --platform=managed \
+      #       --project=${{ secrets.PROJECT_ID }} \
+      #       --quiet
 
       - name: Verify pushed images
         run: |

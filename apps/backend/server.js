@@ -11,7 +11,7 @@
 const express = require('express');
 const cors = require('cors'); // For handling Cross-Origin Resource Sharing
 const app = express();
-const port = process.env.PORT || 5000; // Set your desired port
+const port = process.env.PORT || 8080;
 
 // Middleware
 app.use(cors()); // Enable CORS for all routes

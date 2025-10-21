@@ -11,7 +11,7 @@ services:
   backend:
     build: ./apps/backend
     ports:
-      - "5000:5000"
+    - "8081:8081"
     environment:
       - JWT_SECRET=changeme
     depends_on:
@@ -21,9 +21,9 @@ services:
   frontend:
     build: ./apps/frontend
     ports:
-      - "3000:3000"
+      - "8081:8081"
     environment:
-      - VITE_API_URL=http://localhost:5000/api
+      - VITE_API_URL=http://localhost:8080/api
     depends_on:
       - backend
     volumes:
