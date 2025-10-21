@@ -3,13 +3,13 @@ FROM node:20-alpine
 WORKDIR /app
 
 # Copy package files
-COPY package*.json ./
+COPY apps/backend/package*.json ./
 
 # Install production dependencies only
 RUN npm ci --only=production
 
 # Copy source code
-COPY src/ ./src/
+COPY apps/backend/src/ ./src/
 
 # Expose the port the app runs on
 ENV PORT=8080
